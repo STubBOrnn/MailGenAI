@@ -1,5 +1,7 @@
 # MailGenAI – AI Outreach Automation Platform
 
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/STubBOrnn/MailGenAI?quickstart=1)
+
 MailGenAI generates personalised outreach messages with the **Groq LLM API** and stores every request and result in **MongoDB**, so each user can come back to their own history.
 
 It supports four generation modes:
