@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MailGenAI - AI Outreach Generator</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <h1>MailGenAI</h1>
+      <p>Personalised cold emails, follow-ups, LinkedIn notes and networking messages, written by an LLM from the facts you provide.</p>
+    </div>
+    <div id="user-bar" class="user-bar hidden">
+      <span id="user-name"></span>
+      <button id="logout-btn" class="btn btn-ghost" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Shown when logged out -->
+    <section id="auth-section" class="card auth-card">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="login" type="button">Log in</button>
+        <button class="tab" data-tab="register" type="button">Create account</button>
+      </div>
+      <form id="auth-form" novalidate>
+        <label id="name-field" class="hidden">Name
+          <input type="text" id="auth-name" maxlength="100" autocomplete="name">
+        </label>
+        <label>Email
+          <input type="email" id="auth-email" required autocomplete="email">
+        </label>
+        <label>Password <small>(at least 8 characters)</small>
+          <input type="password" id="auth-password" required minlength="8" autocomplete="current-password">
+        </label>
+        <button id="auth-submit" class="btn btn-primary" type="submit">Log in</button>
+        <p id="auth-message" class="message" role="alert"></p>
+      </form>
+    </section>
+
+    <!-- Shown when logged in -->
+    <section id="app-section" class="hidden">
+      <div class="grid">
+        <form id="generate-form" class="card" novalidate>
+          <h2>1. Describe your outreach</h2>
+
+          <label>Outreach type
+            <select id="outreach-type">
+              <option value="cold-email">Cold email</option>
+              <option value="follow-up">Follow-up email</option>
+              <option value="linkedin-message">LinkedIn connection note</option>
+              <option value="networking-message">Networking / introduction message</option>
+            </select>
+          </label>
+
+          <fieldset>
+            <legend>Recipient</legend>
+            <label>Name *<input id="recipient_name" maxlength="100" required></label>
+            <label>Role<input id="recipient_role" maxlength="100" placeholder="e.g. Engineering Manager"></label>
+            <label>Company<input id="recipient_company" maxlength="100" placeholder="e.g. Razorpay"></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>You (sender)</legend>
+            <label>Your name *<input id="sender_name" maxlength="100" required></label>
+            <label>Background<textarea id="sender_background" maxlength="1000" rows="2" placeholder="e.g. Final-year B.Tech CSE student"></textarea></label>
+            <label>Relevant skills or experience<textarea id="relevant_experience" maxlength="1000" rows="2"></textarea></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Purpose and context</legend>
+            <label>Purpose * <small>(what do you want?)</small><textarea id="purpose" maxlength="500" rows="2" required></textarea></label>
+
+            <div class="mode-fields" data-mode="follow-up">
+              <label>Summary of your previous message *<textarea id="previous_message_summary" maxlength="1000" rows="2"></textarea></label>
+              <label>Days since you last wrote<input id="days_since_last_contact" type="number" min="1" max="365"></label>
+              <label>Anything new to share?<textarea id="new_information" maxlength="500" rows="2"></textarea></label>
+            </div>
+
+            <div class="mode-fields" data-mode="networking-message">
+              <label>How do you know them?<input id="connection_context" maxlength="500" placeholder="e.g. We met at PyCon India"></label>
+            </div>
+
+            <label>Additional context<textarea id="additional_context" maxlength="1000" rows="2"></textarea></label>
+            <label>Tone
+              <select id="tone">
+                <option value="professional">Professional</option>
+                <option value="friendly">Friendly</option>
+                <option value="formal">Formal</option>
+                <option value="enthusiastic">Enthusiastic</option>
+                <option value="concise">Concise</option>
+              </select>
+            </label>
+          </fieldset>
+
+          <button id="generate-btn" class="btn btn-primary" type="submit">Generate</button>
+          <p id="generate-message" class="message" role="alert"></p>
+        </form>
+
+        <section class="card output-card" aria-live="polite">
+          <h2>2. Your generated message</h2>
+          <div id="output-empty" class="empty">Fill in the form and press Generate.</div>
+          <div id="output" class="hidden">
+            <p class="meta" id="output-meta"></p>
+            <p class="subject hidden" id="output-subject"></p>
+            <pre id="output-content"></pre>
+            <ul id="output-warnings" class="warnings"></ul>
+            <div class="actions">
+              <button id="copy-btn" class="btn" type="button">Copy to clipboard</button>
+              <span id="char-count" class="meta"></span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="card">
+        <div class="history-head">
+          <h2>3. Your history</h2>
+          <label class="inline">Show
+            <select id="history-filter">
+              <option value="">All types</option>
+              <option value="cold_email">Cold emails</option>
+              <option value="follow_up">Follow-ups</option>
+              <option value="linkedin_message">LinkedIn notes</option>
+              <option value="networking_message">Networking messages</option>
+            </select>
+          </label>
+        </div>
+        <ul id="history-list" class="history-list"></ul>
+        <p id="history-empty" class="empty hidden">No saved generations yet.</p>
+        <button id="load-more-btn" class="btn hidden" type="button">Load more</button>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

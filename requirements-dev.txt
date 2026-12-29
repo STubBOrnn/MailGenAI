@@ -1,0 +1,4 @@
+# Extra tools for testing (not needed on the server)
+-r requirements.txt
+pytest==9.1.1
+mongomock==4.3.0
